@@ -4,6 +4,8 @@ import { LOCALES, type Locale } from "@/i18n/locales";
 // The production host; zavoia.com redirects here.
 const DEFAULT_SITE_URL = "https://www.zavoia.com";
 
+export const SUPPORT_PHONE = "+40 750 422 061";
+
 /** Accept a bare origin only: canonical and alternate URLs append their own paths. */
 function publicOrigin(value: string | undefined): string {
   const configured = value?.trim();

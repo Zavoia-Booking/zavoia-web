@@ -1,5 +1,5 @@
 import { LOCALES } from "@/i18n/locales";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SUPPORT_PHONE } from "@/lib/site";
 
 // Confirmed in company-info.ts and privacy-policy.ts. The CUI is a tax ID,
 // not a claim of VAT registration. Unconfirmed company details stay absent.
@@ -8,6 +8,7 @@ export const SITE_IDENTITY = {
   legalName: "TNT VENTURES SRL",
   taxID: "48718430",
   email: "support@zavoia.com",
+  telephone: SUPPORT_PHONE.replaceAll(" ", ""),
   address: {
     "@type": "PostalAddress",
     streetAddress: "Sectorul 6, Str. Splaiul Independenței, Nr. 202 B, Camera 42",
@@ -32,11 +33,13 @@ export function siteEntities() {
       legalName: SITE_IDENTITY.legalName,
       taxID: SITE_IDENTITY.taxID,
       email: SITE_IDENTITY.email,
+      telephone: SITE_IDENTITY.telephone,
       address: SITE_IDENTITY.address,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: SITE_IDENTITY.email,
+        telephone: SITE_IDENTITY.telephone,
         url: `${SITE_URL}/help`,
       },
       url: SITE_IDENTITY.url,

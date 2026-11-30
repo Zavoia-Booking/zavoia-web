@@ -1,3 +1,4 @@
+import { SUPPORT_PHONE } from "@/lib/site";
 import type { LegalDocument } from "./types";
 
 export const companyInfo: LegalDocument = {
@@ -64,14 +65,14 @@ export const companyInfo: LegalDocument = {
           items: {
             en: [
               "Email: support@zavoia.com",
-              "Phone: +40 767 893 122",
+              `Phone: ${SUPPORT_PHONE}`,
               "Support: the Help Centre at zavoia.com/help, available to visitors and account holders",
               "Postal address: the registered office listed above",
               "Single point of contact for authorities and users (Articles 11 and 12 of the Digital Services Act, Regulation (EU) 2022/2065): support@zavoia.com, in Romanian or English",
             ],
             ro: [
               "Email: support@zavoia.com",
-              "Telefon: +40 767 893 122",
+              `Telefon: ${SUPPORT_PHONE}`,
               "Asistență: Centrul de ajutor la zavoia.com/help, disponibil vizitatorilor și deținătorilor de cont",
               "Adresă poștală: sediul social menționat mai sus",
               "Punct unic de contact pentru autorități și utilizatori (art. 11 și 12 din Regulamentul (UE) 2022/2065 privind serviciile digitale): support@zavoia.com, în limba română sau engleză",

@@ -56,6 +56,8 @@ async function document(request: APIRequestContext, path: string, locale: 'en' |
   const publisher = graph.find(node => node['@id'] === `${origin}/#organization`);
   expect(publisher).toMatchObject({
     '@type': 'Organization', name: 'Zavoia', taxID: '48718430',
+    telephone: '+40750422061',
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', telephone: '+40750422061' },
     address: { '@type': 'PostalAddress', postalCode: '060023', addressCountry: 'RO' },
   });
   expect(JSON.stringify(schema)).not.toMatch(/"(?:aggregateRating|review|ratingCount|reviewCount)":/);
@@ -229,5 +231,10 @@ for (const locale of ['en', 'ro'] as const) {
     const html = await response.text();
     expect(html).toMatch(/name="robots" content="[^"]*noindex/);
     expect(html).not.toContain('type="application/ld+json"');
+
+    const company = await request.get(`${prefix}/terms/company-info`);
+    expect(company.status()).toBe(200);
+    const phoneLabel = locale === 'ro' ? 'Telefon' : 'Phone';
+    expect(await company.text()).toContain(`>${phoneLabel}: +40 750 422 061</li>`);
   });
 }
