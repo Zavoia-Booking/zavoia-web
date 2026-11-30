@@ -15,8 +15,8 @@ export const accountDeletion: LegalDocument = {
   title: { en: "Deleting your account", ro: "Ștergerea contului" },
   shortTitle: { en: "Account deletion", ro: "Ștergerea contului" },
   description: {
-    en: "How to delete your account in the Zavoia and Zavoia Admin apps or on the web, what is deleted and what is kept.",
-    ro: "Cum vă ștergeți contul din aplicațiile Zavoia și Zavoia Admin sau de pe web, ce se șterge și ce se păstrează.",
+    en: "How to delete your account in the Zavoia and Zavoia Business apps or on the web, what is deleted and what is kept.",
+    ro: "Cum vă ștergeți contul din aplicațiile Zavoia și Zavoia Business sau de pe web, ce se șterge și ce se păstrează.",
   },
   status: "published",
   effectiveDate: "2026-11-15",
@@ -37,21 +37,21 @@ export const accountDeletion: LegalDocument = {
           items: {
             en: [
               "Zavoia (the app for booking appointments): Profile → Login & security → Delete account.",
-              "Zavoia Admin (the app for businesses), business owners: Account → Delete account.",
-              "Zavoia Admin, team members: Account → Advanced → Delete account.",
+              "Zavoia Business (the app for businesses), business owners: Account → Delete account.",
+              "Zavoia Business, team members: Account → Advanced → Delete account.",
             ],
             ro: [
               "Zavoia (aplicația pentru programări): Profil → Autentificare și securitate → Șterge contul.",
-              "Zavoia Admin (aplicația pentru afaceri), proprietari: Cont → Șterge contul.",
-              "Zavoia Admin, membri ai echipei: Cont → Avansat → Șterge contul.",
+              "Zavoia Business (aplicația pentru afaceri), proprietari: Cont → Șterge contul.",
+              "Zavoia Business, membri ai echipei: Cont → Avansat → Șterge contul.",
             ],
           },
         },
         {
           kind: "p",
           text: {
-            en: "A business owner with an active subscription must cancel it before the account can be deleted. In the Zavoia Admin app you will receive an email with the steps; on the web, cancel it under Account → Billing & Subscription.",
-            ro: "Un proprietar de afacere cu un abonament activ trebuie să îl anuleze înainte ca contul să poată fi șters. În aplicația Zavoia Admin veți primi un email cu pașii de urmat; pe web, îl anulați din Cont → Facturare și abonament.",
+            en: "A business owner with an active subscription must cancel it before the account can be deleted. In the Zavoia Business app you will receive an email with the steps; on the web, cancel it under Account → Billing & Subscription.",
+            ro: "Un proprietar de afacere cu un abonament activ trebuie să îl anuleze înainte ca contul să poată fi șters. În aplicația Zavoia Business veți primi un email cu pașii de urmat; pe web, îl anulați din Cont → Facturare și abonament.",
           },
         },
       ],
