@@ -95,6 +95,8 @@ export default defineConfig({
       cwd: '.',
       env: {
         NEXT_PUBLIC_API_URL: API_URL,
+        // The consent test intercepts the tag script and inspects the local event queue.
+        NEXT_PUBLIC_GA_ID: 'G-ZAVOIATEST',
         // Empty by design for the default run: an empty Google client id
         // hides the Google button entirely (feature-flag pattern), and an
         // empty Mapbox token makes /search render its deterministic "Map

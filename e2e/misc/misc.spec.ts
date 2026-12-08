@@ -28,6 +28,63 @@ test.describe('Cookie consent banner', () => {
     await page.reload()
     await expect(page.getByRole('dialog', { name: 'Cookie consent' })).toBeHidden()
   })
+
+  test('a visitor who blocks cookies can dismiss the banner with analytics off', async ({ context, page }) => {
+    await context.clearCookies()
+    await page.addInitScript(() => {
+      Object.defineProperty(document, 'cookie', { get: () => '', set: () => {} })
+    })
+    await page.goto('/pricing')
+    const banner = page.getByRole('dialog', { name: 'Cookie consent' })
+    await banner.getByRole('button', { name: 'Reject' }).click()
+    await expect(banner).toBeHidden()
+
+    await page.getByRole('button', { name: 'Cookie settings', exact: true }).click()
+    await banner.getByRole('button', { name: 'Accept' }).click()
+    await expect(banner).toBeHidden()
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    await expect(banner).toBeHidden()
+    expect(await page.evaluate(() => Reflect.get(window, 'ga-disable-G-ZAVOIATEST'))).toBe(true)
+    await expect(page.locator('script[src*="googletagmanager.com/gtag/js"]')).toHaveCount(0)
+  })
+
+  test('withdrawing analytics consent stops pricing events in another open tab', async ({ context, page }) => {
+    await context.clearCookies()
+    await context.route('https://www.googletagmanager.com/gtag/js?**', route =>
+      route.fulfill({ contentType: 'application/javascript', body: '' }),
+    )
+    await page.goto('/pricing')
+    await page.getByRole('button', { name: 'Accept', exact: true }).click()
+    await expect.poll(() => page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true)
+
+    const plan = page.locator('article[data-plan="base"] a').first()
+    // Keep this tab open while the real pricing link handler runs on each click.
+    await plan.evaluate(link => link.addEventListener('click', event => event.preventDefault()))
+    const planClicks = () => page.evaluate(() =>
+      (window.dataLayer ?? []).filter(entry => (entry as ArrayLike<unknown>)[1] === 'pricing_plan_click').length,
+    )
+    await plan.click()
+    await expect.poll(planClicks).toBe(1)
+
+    const settings = await context.newPage()
+    await settings.goto('/pricing')
+    await expect.poll(() => settings.evaluate(() => Array.isArray(window.dataLayer))).toBe(true)
+    const cookieSettings = settings.getByRole('button', { name: 'Cookie settings', exact: true })
+    await cookieSettings.click()
+    await settings.getByRole('button', { name: 'Reject', exact: true }).click()
+
+    // An initialized GA tag consults this window flag for automatic events, too.
+    const tagDisabled = () => page.evaluate(() => Reflect.get(window, 'ga-disable-G-ZAVOIATEST'))
+    await expect.poll(tagDisabled).toBe(true)
+    await plan.click()
+    expect(await planClicks()).toBe(1)
+
+    await cookieSettings.click()
+    await settings.getByRole('button', { name: 'Accept', exact: true }).click()
+    await expect.poll(tagDisabled).toBe(false)
+    await plan.click()
+    await expect.poll(planClicks).toBe(2)
+  })
 })
 
 test.describe('Signed-out gating', () => {
