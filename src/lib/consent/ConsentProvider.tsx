@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -40,6 +41,33 @@ function writeConsentCookie(value: ConsentValue) {
   document.cookie = `${CONSENT_COOKIE_NAME}=${value}; Max-Age=${CONSENT_MAX_AGE}; Path=/; SameSite=Lax`;
 }
 
+export function readAnalyticsConsent(): ConsentValue | null {
+  try {
+    const value = readCookie(CONSENT_COOKIE_NAME);
+    return value === "granted" || value === "denied" ? value : null;
+  } catch {
+    // An unreadable or malformed cookie cannot grant consent.
+    return null;
+  }
+}
+
+function installAnalyticsOptOut() {
+  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  if (!gaId) return;
+  const flag = `ga-disable-${gaId}`;
+  const existing = Object.getOwnPropertyDescriptor(window, flag);
+  if (existing && (!existing.configurable || existing.get)) return;
+
+  // An already-loaded tag checks this flag before sending, even in a tab
+  // that hasn't received the consent change yet. Preserve independent opt-outs.
+  let disabled = existing?.value === true;
+  Object.defineProperty(window, flag, {
+    configurable: true,
+    get: () => disabled || readAnalyticsConsent() !== "granted",
+    set: (value: boolean) => { disabled = value === true; },
+  });
+}
+
 // GA cookies (_ga, _ga_<stream>) are set on the registrable domain, so we
 // expire each name against every ancestor domain — only the matching
 // variant actually deletes anything, the rest are no-ops.
@@ -60,50 +88,56 @@ function clearAnalyticsCookies() {
 }
 
 export function ConsentProvider({ children }: { children: ReactNode }) {
-  const [consent, setConsent] = useState<ConsentValue | null>(null);
-  const [ready, setReady] = useState(false);
+  // Undefined until hydration; null means the visitor hasn't chosen.
+  const [consent, setConsent] = useState<ConsentValue | null>();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const channel = useRef<BroadcastChannel | null>(null);
+  const dismissedWithoutCookie = useRef(false);
+
+  const sync = useCallback(() => {
+    const stored = readAnalyticsConsent();
+    if (stored) dismissedWithoutCookie.current = false;
+    setConsent(stored ?? (dismissedWithoutCookie.current ? "denied" : null));
+  }, []);
 
   useEffect(() => {
-    // Cookie must be read post-hydration: the server renders "undecided"
-    // (no banner), so reading it during the first client render would
-    // mismatch for returning visitors.
-    const stored = readCookie(CONSENT_COOKIE_NAME);
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (stored === "granted" || stored === "denied") setConsent(stored);
-    setReady(true);
-  }, []);
-
-  const grant = useCallback(() => {
-    writeConsentCookie("granted");
-    const gaId = process.env.NEXT_PUBLIC_GA_ID;
-    if (gaId) {
-      // Lift GA's kill switch in case the user denied earlier this session.
-      (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = false;
+    installAnalyticsOptOut();
+    try {
+      channel.current = new BroadcastChannel(CONSENT_COOKIE_NAME);
+      channel.current.onmessage = sync;
+    } catch {
+      // Some browser contexts restrict channels. Focus and page restore still sync the UI.
     }
-    setConsent("granted");
-    setSettingsOpen(false);
-  }, []);
+    window.addEventListener("focus", sync);
+    window.addEventListener("pageshow", sync);
+    sync();
 
-  const deny = useCallback(() => {
-    writeConsentCookie("denied");
-    const gaId = process.env.NEXT_PUBLIC_GA_ID;
-    if (gaId) {
-      // Official GA opt-out flag: if gtag.js is already loaded (user had
-      // accepted earlier), this stops all further hits without a reload.
-      (window as unknown as Record<string, unknown>)[`ga-disable-${gaId}`] = true;
-    }
-    clearAnalyticsCookies();
-    setConsent("denied");
+    return () => {
+      channel.current?.close();
+      channel.current = null;
+      window.removeEventListener("focus", sync);
+      window.removeEventListener("pageshow", sync);
+    };
+  }, [sync]);
+
+  const chooseConsent = useCallback((value: ConsentValue) => {
+    writeConsentCookie(value);
+    if (value === "denied") clearAnalyticsCookies();
+    // If the browser drops the cookie, dismiss for this tab with analytics off.
+    dismissedWithoutCookie.current = true;
+    sync();
     setSettingsOpen(false);
-  }, []);
+    channel.current?.postMessage(null);
+  }, [sync]);
+  const grant = useCallback(() => chooseConsent("granted"), [chooseConsent]);
+  const deny = useCallback(() => chooseConsent("denied"), [chooseConsent]);
 
   const openSettings = useCallback(() => setSettingsOpen(true), []);
   const closeSettings = useCallback(() => setSettingsOpen(false), []);
 
   return (
     <ConsentContext.Provider
-      value={{ consent, ready, settingsOpen, grant, deny, openSettings, closeSettings }}
+      value={{ consent: consent ?? null, ready: consent !== undefined, settingsOpen, grant, deny, openSettings, closeSettings }}
     >
       {children}
     </ConsentContext.Provider>
