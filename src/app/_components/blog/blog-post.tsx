@@ -15,7 +15,7 @@ import { blogBreadcrumbStructuredData, blogPostStructuredData, serializeJsonLd }
 import { Icon } from "@/components/ui/icon";
 import { ArticleExtras } from "./article-extras";
 import { BlogRelatedArticles } from "./blog-related-articles";
-import { BlogImage } from "./blog-image";
+import { ArticleImage } from "./blog-image";
 import { ArticleActions, ReadingChrome } from "./reading-chrome";
 import { Toc } from "./toc";
 import { PortableTextRenderer } from "./portable-text-renderer";
@@ -152,9 +152,10 @@ export function BlogPost({
                 </div>
               </div>
               {cover && <figure className={styles.cover}>
-                <BlogImage
+                <ArticleImage
                   image={post.coverImage}
                   alt={getBlogCoverAlt(post.coverImage, locale)}
+                  cropToFrame
                   sizes={BLOG_IMAGE_SIZES.cover}
                   maxWidth={1600}
                   loading="eager"

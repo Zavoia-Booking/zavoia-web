@@ -20,7 +20,7 @@ export const en: {
     previousYears: string;
     nextYears: string;
   };
-  imageViewer: { unavailable: string };
+  imageViewer: { enlarge: string; unavailable: string };
   marketingExamples: { websites: string; product: string; improveMap: string };
   preposition: string;
   home: {
@@ -1225,6 +1225,7 @@ export const en: {
   footer: {
     tagline: string;
     navigationLabel: string;
+    socialNavigationLabel: string;
     explore: string;
     findBusiness: string;
     browseIndustries: string;
@@ -1925,7 +1926,7 @@ export const en: {
     previousYears: "Previous years",
     nextYears: "Next years",
   },
-  imageViewer: { unavailable: "This photo couldn't be loaded." },
+  imageViewer: { enlarge: "Enlarge image", unavailable: "This photo couldn't be loaded." },
   marketingExamples: {
     websites: "The businesses and teams in these website examples are fictional. Team portraits are AI-generated.",
     product: "Product previews use fictional businesses and sample data.",
@@ -3387,6 +3388,7 @@ export const en: {
   footer: {
     tagline: "Find local services. Book your next appointment online.",
     navigationLabel: "Footer",
+    socialNavigationLabel: "Zavoia on social media",
     explore: "Explore",
     findBusiness: "Find a business",
     browseIndustries: "Browse all industries",

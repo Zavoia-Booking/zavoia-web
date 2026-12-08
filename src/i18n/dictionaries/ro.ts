@@ -17,7 +17,7 @@ export const ro: Dictionary = {
     previousYears: "Anii anteriori",
     nextYears: "Anii următori",
   },
-  imageViewer: { unavailable: "Nu am putut încărca această fotografie." },
+  imageViewer: { enlarge: "Mărește imaginea", unavailable: "Nu am putut încărca această fotografie." },
   marketingExamples: {
     websites: "Afacerile și echipele din aceste exemple de site-uri sunt fictive. Portretele sunt generate cu AI.",
     product: "Previzualizările folosesc afaceri fictive și date demonstrative.",
@@ -1487,6 +1487,7 @@ export const ro: Dictionary = {
   footer: {
     tagline: "Găsește servicii în apropiere. Programează-te online.",
     navigationLabel: "Navigare în subsol",
+    socialNavigationLabel: "Zavoia pe rețelele sociale",
     explore: "Explorează",
     findBusiness: "Caută o afacere",
     browseIndustries: "Explorează toate domeniile",

@@ -62,7 +62,7 @@ export function HelpCenter({
     <div className={styles.page} data-locale={locale}>
       <div className={`zw-container ${faq.layout} ${styles.layout}`}>
         <div className={styles.sidebar}>
-          <div className={`${faq.intro} ${styles.intro}`}>
+          <div className={styles.intro}>
             <div className={`${faq.copy} ${styles.copy}`}>
               <h1 className={`${m.h1} ${styles.title}`} id="help-title">
                 {head.title}{" "}<span className={`${m.signature} ${styles.signature}`}>{head.titleAccent}</span>

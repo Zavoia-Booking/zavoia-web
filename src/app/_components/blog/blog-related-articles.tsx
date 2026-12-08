@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/locales";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localeHref } from "@/i18n/routes";
 import { categoryLabelKey, formatReadingTime } from "@/lib/blog";
+import { getBlogCoverAlt } from "@/lib/blog/image-alt";
 import { Icon } from "@/components/ui/icon";
 import { BlogImage } from "./blog-image";
 import { BlogMeta } from "./blog-meta";
@@ -39,9 +40,16 @@ export function BlogRelatedArticles({ locale, posts }: { locale: Locale; posts: 
 
             return (
               <li key={post.id} className={compact ? styles.supporting : styles.lead} data-image={square ? "square" : "landscape"}>
-                <Link href={localeHref(locale, "blog", post.slug)} className={styles.item}>
-                  <span className={styles.thumbnail} aria-hidden="true">
-                    <BlogImage image={post.coverImage} alt="" aspectRatio={imageRatio} maxWidth={compact ? 960 : 1600} sizes={sizes} className={styles.image} />
+                <Link href={localeHref(locale, "blog", post.slug)} className={styles.item} aria-label={post.title}>
+                  <span className={styles.thumbnail}>
+                    <BlogImage
+                      image={post.coverImage}
+                      alt={getBlogCoverAlt(post.coverImage, locale)}
+                      aspectRatio={imageRatio}
+                      maxWidth={compact ? 960 : 1600}
+                      sizes={sizes}
+                      className={styles.image}
+                    />
                   </span>
                   <div className={styles.copy}>
                     {category && <span className={styles.category}>{category}</span>}

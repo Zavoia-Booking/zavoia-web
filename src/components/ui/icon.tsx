@@ -410,7 +410,7 @@ const ICONS = {
     <path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
   ),
   xLogo: (
-    <path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+    <use href="/brand/social-icons.svg#X" x="3" y="3" width="18" height="18" fill="currentColor" />
   ),
   pencil: (
     <path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round" />
