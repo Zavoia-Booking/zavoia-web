@@ -17,6 +17,15 @@ import { Icon } from "@/components/ui/icon";
 import motion from "@/components/ui/disclosure-motion.module.css";
 import styles from "./footer.module.css";
 
+const socialLinks = [
+  { label: "YouTube", size: 24, href: "https://www.youtube.com/@Zavoia" },
+  { label: "TikTok", size: 23, href: "https://www.tiktok.com/@zavoia6" },
+  { label: "X", size: 21, href: "https://x.com/ZavoiaBusiness" },
+  { label: "Facebook", size: 21, href: "https://www.facebook.com/people/Zavoia/61596992014870/" },
+  { label: "Instagram", size: 22, href: "https://www.instagram.com/zavoiabusiness/" },
+  { label: "Pinterest", size: 21, href: "https://pinterest.com/zavoiaBusiness/" },
+] as const;
+
 /** Signature's ruled wordmark band and sitemap, adapted to marketplace navigation. */
 export function Footer({ locale, showWordmark = true }: {
   locale: Locale;
@@ -56,6 +65,29 @@ export function Footer({ locale, showWordmark = true }: {
         <div className={showWordmark ? styles.sitemap : `${styles.sitemap} ${styles.divider}`}>
           <div className={styles.intro}>
             <p className={`txt-pretty ${styles.tagline}`}>{t.tagline}</p>
+            <nav aria-label={t.socialNavigationLabel}>
+              <ul className={styles.socialList} role="list">
+                {socialLinks.map(({ label, size, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.socialLink}
+                      title={label}
+                      aria-label={label}
+                      aria-describedby={newTabHintId}
+                    >
+                      <span className={styles.socialMark}>
+                        <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                          <use href={`/brand/social-icons.svg#${label}`} />
+                        </svg>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
 
           <nav className={styles.navigation} aria-label={t.navigationLabel}>

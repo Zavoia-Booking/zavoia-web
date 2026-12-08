@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/locales";
 import { localeHref } from "@/i18n/routes";
 import { formatReadingTime } from "@/lib/blog";
+import { getBlogCoverAlt } from "@/lib/blog/image-alt";
 import { BLOG_IMAGE_SIZES } from "@/lib/blog/images";
 import { useTranslation } from "@/i18n/useTranslation";
 import { Icon } from "@/components/ui/icon";
@@ -23,9 +24,18 @@ export interface BlogFeaturedProps {
 export function BlogFeatured({ locale, post, categoryLabel }: BlogFeaturedProps) {
   const { dict } = useTranslation();
   return (
-    <Link href={localeHref(locale, "blog", post.slug)} className={styles.feature}>
-      <div className={styles.featureMedia} aria-hidden="true">
-        <BlogImage image={post.coverImage} alt="" aspectRatio={3 / 2} maxWidth={1600} sizes={BLOG_IMAGE_SIZES.feature} className={styles.featureImage} loading="eager" fetchPriority="high" />
+    <Link href={localeHref(locale, "blog", post.slug)} className={styles.feature} aria-label={post.title}>
+      <div className={styles.featureMedia}>
+        <BlogImage
+          image={post.coverImage}
+          alt={getBlogCoverAlt(post.coverImage, locale)}
+          aspectRatio={3 / 2}
+          maxWidth={1600}
+          sizes={BLOG_IMAGE_SIZES.feature}
+          className={styles.featureImage}
+          loading="eager"
+          fetchPriority="high"
+        />
       </div>
       <div className={styles.featureBody}>
         {categoryLabel && <CatChip label={categoryLabel} />}

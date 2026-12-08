@@ -13,6 +13,7 @@ export type SanityImage = {
   altLocalized?: Localized<string>;
   decorative?: boolean;
   caption?: string;
+  display?: 'screenshot';
   crop?: { top: number; bottom: number; left: number; right: number };
   hotspot?: { x: number; y: number; width?: number; height?: number };
 };

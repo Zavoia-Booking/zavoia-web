@@ -1,0 +1,38 @@
+.previewTrigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.previewTrigger:focus-visible {
+  outline: none;
+}
+
+.previewTrigger:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--c-900);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--c-canvas);
+  pointer-events: none;
+}
+
+.expandIcon {
+  position: absolute;
+  inset: auto 6px 6px auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--c-300);
+  border-radius: 50%;
+  color: var(--c-900);
+  background: var(--c-canvas);
+  pointer-events: none;
+}

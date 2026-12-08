@@ -53,7 +53,7 @@
 .actions .shareAction:not(:disabled):hover { --article-action-bg: var(--c-shade); transform: none; box-shadow: none; filter: none; }
 .actions .shareAction:not(:disabled):active { transform: scale(.98); }
 .cover { position: relative; min-width: 0; min-height: 440px; margin: 0; overflow: hidden; border-radius: 8px; background: var(--c-shade); box-shadow: 0 2px 8px rgba(28, 28, 26, .05), 0 18px 40px -16px rgba(28, 28, 26, .14); }
-.cover > img, .cover > div { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover > button, .cover > img, .cover > div { position: absolute; inset: 0; width: 100%; height: 100%; }
 .opening[data-cover="false"] { grid-template-columns: minmax(0, 1fr); }
 .opening[data-cover="false"] .head { min-height: 0; }
 .opening[data-cover="false"] .title { max-width: 1050px; }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/i18n/locales";
 import { localeHref } from "@/i18n/routes";
 import { formatReadingTime } from "@/lib/blog";
+import { getBlogCoverAlt } from "@/lib/blog/image-alt";
 import { BLOG_IMAGE_SIZES } from "@/lib/blog/images";
 import { Icon } from "@/components/ui/icon";
 import { BlogImage } from "./blog-image";
@@ -21,9 +22,16 @@ export interface BlogCardProps {
 export function BlogCard({ locale, post, categoryLabel, headingLevel = 3 }: BlogCardProps) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <Link href={localeHref(locale, "blog", post.slug)} className={styles.card}>
-      <div className={styles.cardMedia} aria-hidden="true">
-        <BlogImage image={post.coverImage} alt="" aspectRatio={3 / 2} maxWidth={1200} sizes={BLOG_IMAGE_SIZES.card} className={styles.cardImage} />
+    <Link href={localeHref(locale, "blog", post.slug)} className={styles.card} aria-label={post.title}>
+      <div className={styles.cardMedia}>
+        <BlogImage
+          image={post.coverImage}
+          alt={getBlogCoverAlt(post.coverImage, locale)}
+          aspectRatio={3 / 2}
+          maxWidth={1200}
+          sizes={BLOG_IMAGE_SIZES.card}
+          className={styles.cardImage}
+        />
       </div>
       <div className={styles.cardBody}>
         <div className={styles.cardCopy}>

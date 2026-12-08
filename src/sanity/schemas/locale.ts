@@ -1,6 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { LOCALES } from "@/i18n/locales";
 import { isReservedBlogSlug } from "@/lib/blog/category-routes";
+import { validateEditorialBody } from "@/lib/blog/validate-editorial-body";
 
 export const localeString = defineType({
   name: "localeString",
@@ -58,6 +59,8 @@ export const localeBlockContent = defineType({
       name: locale,
       type: "array",
       title: locale.toUpperCase(),
+      description: "Use rich text, not raw Markdown. Select Heading 2 for sections; insert screenshots as Image blocks and add alt text and captions.",
+      validation: (Rule) => Rule.custom(validateEditorialBody),
       of: [
         {
           type: "block",
@@ -75,6 +78,13 @@ export const localeBlockContent = defineType({
           type: "image",
           options: { hotspot: true },
           fields: [
+            {
+              name: "display",
+              type: "string",
+              title: "Layout",
+              description: "Leave unset for a full-width illustration. Use screenshot for compact, readable app interface details.",
+              options: { list: [{ title: "Screenshot", value: "screenshot" }] },
+            },
             {
               name: "decorative",
               type: "boolean",

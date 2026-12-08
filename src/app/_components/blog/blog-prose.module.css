@@ -1,4 +1,5 @@
 .prose {
+  container: journal-prose / inline-size;
   color: var(--c-700);
   font-size: 17px;
   line-height: 1.75;
@@ -11,7 +12,8 @@
 }
 
 /* Emphasize an authored opening paragraph only when it starts the body. */
-.prose > p:first-child {
+.prose > p:first-child,
+.prose > :where(.portraitRow:first-child) > :where(.portraitCopy) > p:first-child {
   margin-bottom: 32px;
   color: var(--c-700);
   font-size: 19px;
@@ -23,8 +25,7 @@
   margin-top: 0;
 }
 
-.prose > :last-child,
-.prose > p:last-child {
+.prose > :last-child {
   margin-bottom: 0;
 }
 
@@ -156,7 +157,18 @@
   margin: 36px 0;
 }
 
+.figure[data-compact] {
+  margin-block: 24px 36px;
+}
+
+.figure[data-compact] .imageFrame {
+  max-inline-size: min(480px, calc(min(560px, 70svh) * var(--figure-ratio, 1)));
+  outline: 1px solid var(--c-300);
+  outline-offset: -1px;
+}
+
 .imageFrame {
+  aspect-ratio: var(--figure-ratio, auto);
   overflow: hidden;
   border-radius: 8px;
   background: var(--c-200);
@@ -170,12 +182,73 @@
   letter-spacing: normal;
 }
 
+.figure[data-compact] figcaption {
+  max-inline-size: 68ch;
+  font-size: 15px;
+}
+
+.figure.portraitRow {
+  margin-block: 0 28px;
+}
+
+.prose > .figure:last-child { margin-block-end: 0; }
+
+.portraitCopy > :first-child { margin-block-start: 0; }
+.portraitCopy > :last-child { margin-block-end: 0; }
+
+.portraitMedia {
+  margin-block-start: 16px;
+}
+
+.portraitRow .portraitMedia .imageFrame {
+  max-inline-size: min(100%, 300px, calc(min(360px, 60svh) * var(--figure-ratio)));
+  margin-inline: auto;
+}
+
+@container journal-prose (min-width: 660px) {
+  .portraitRow {
+    --min-preview-height: min(280px, 50svh);
+    --media-width: min(32%, 300px, calc(min(420px, 65svh) * var(--figure-ratio)));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--media-width);
+    grid-template-rows: max-content 1fr;
+    grid-template-areas: "copy image" "caption image";
+    column-gap: clamp(28px, 4cqi, 48px);
+    align-items: start;
+  }
+
+  .portraitRow[data-image-side="left"] {
+    grid-template-columns: var(--media-width) minmax(0, 1fr);
+    grid-template-areas: "image copy" "image caption";
+  }
+
+  .portraitCopy {
+    grid-area: copy;
+    max-inline-size: 72ch;
+  }
+  .portraitRow figcaption { grid-area: caption; margin-block-start: 12px; }
+
+  /* Let the copy and caption set the row height; the preview fits that space. */
+  .portraitMedia {
+    grid-area: image;
+    container-type: size;
+    align-self: stretch;
+    min-block-size: var(--min-preview-height);
+    margin: 0;
+  }
+
+  .portraitRow .portraitMedia .imageFrame {
+    max-inline-size: min(100%, calc(max(var(--min-preview-height), 100cqh) * var(--figure-ratio)));
+  }
+}
+
 @media (min-width: 1024px) {
   .prose {
     font-size: 18px;
   }
 
-  .prose > p:first-child {
+  .prose > p:first-child,
+  .prose > :where(.portraitRow:first-child) > :where(.portraitCopy) > p:first-child {
     font-size: 20px;
   }
 }
