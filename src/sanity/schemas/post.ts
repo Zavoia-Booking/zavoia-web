@@ -1,6 +1,8 @@
 import { defineField, defineType, type CustomValidator } from "sanity";
 import { LOCALES } from "@/i18n/locales";
 import { getArticleLinkHref } from "@/lib/blog/useful-links";
+import { X_POST_LIMIT, xPostLength } from "@/lib/blog/x-post";
+import { XPostInput } from "@/sanity/components/x-post-input";
 
 /** A non-empty string, or a non-empty array of blocks. */
 function filled(value: unknown): boolean {
@@ -255,6 +257,20 @@ export const post = defineType({
         },
         { name: "description", type: "localeText", title: "Meta description" },
       ],
+    }),
+    defineField({
+      name: "xPost",
+      title: "X post",
+      type: "text",
+      rows: 4,
+      description:
+        "The English post for X.com. It is not shown on the website. Write the text without the article address: the link below adds it when you post.",
+      components: { input: XPostInput },
+      validation: (Rule) => Rule.custom((value) =>
+        typeof value !== "string" || xPostLength(value) <= X_POST_LIMIT
+          ? true
+          : `Too long for X: ${xPostLength(value)} of ${X_POST_LIMIT} characters, link included.`,
+      ),
     }),
   ],
   preview: {

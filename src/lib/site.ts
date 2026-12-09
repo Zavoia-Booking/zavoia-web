@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LOCALES, type Locale } from "@/i18n/locales";
 
 // The production host; zavoia.com redirects here.
-const DEFAULT_SITE_URL = "https://www.zavoia.com";
+export const DEFAULT_SITE_URL = "https://www.zavoia.com";
 
 export const SUPPORT_PHONE = "+40 750 422 061";
 
