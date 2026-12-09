@@ -124,6 +124,31 @@ test("website copy, FAQ and footer fields follow published section visibility", 
   for (const field of ["logo", "email", "sameAs"]) assert.equal(merchant(empty)[field], undefined, field);
 });
 
+test("published website previews follow the visible hero treatment and the merchant's gallery selection", () => {
+  const site = website();
+  site.website.heroImageUrl = "/photos/cover.webp";
+  site.locations = [
+    { id: 1, name: "One", portfolioImages: [{ key: "a", url: "/photos/one.webp" }] },
+    { id: 2, name: "Two", portfolioImages: [{ key: "b", url: "/photos/two.webp" }] },
+  ];
+  const gallery = section("gallery", true, { imageRefs: [{ locationId: 2, imageKey: "b" }] });
+  const preview = () => page(websiteStructuredData(site, "ro", "/ro/atelier")).primaryImageOfPage;
+  for (const variant of ["default", "cinematic", "portal", "retired-hero"]) {
+    site.website.pageLayout = [section("hero", true, {}, variant), gallery];
+    assert.equal(preview(), "https://www.zavoia.com/photos/cover.webp", variant);
+  }
+  for (const variant of ["poster", "drift", "tumble"]) {
+    site.website.pageLayout = [section("hero", true, {}, variant), gallery];
+    assert.equal(preview(), "https://www.zavoia.com/photos/two.webp", variant);
+  }
+  site.website.pageLayout = [section("hero", false), section("gallery", true, { includedLocationIds: [1] })];
+  assert.equal(preview(), "https://www.zavoia.com/photos/one.webp", "legacy automatic selection");
+  site.website.pageLayout = [section("gallery", true, { imageRefs: [{ locationId: 999, imageKey: "b" }] })];
+  assert.equal(preview(), undefined, "a missing or unowned selection stays absent");
+  site.website.pageLayout = [section("gallery", false)];
+  assert.equal(preview(), undefined);
+});
+
 test("only the navigation or a visible Directory footer exposes the logo image", () => {
   const site = website();
   for (const variant of ["editorial", "signature", "masthead", "marque"]) {

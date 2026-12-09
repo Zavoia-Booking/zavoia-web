@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { PublicWebsiteShowcaseCard } from "@/lib/api/marketplace/types";
 import type { Locale } from "@/i18n/locales";
 import { displayFontFor, previewVars } from "@/features/website/components/builder/theme";
+import { heroUsesCover } from "@/features/website/components/builder/preview/shared/util";
 import type { WebsiteHeroSnapshotProps } from "@/features/website/components/builder/preview/WebsiteHeroSnapshot";
 import { createWebsiteT } from "@/features/website/i18n/translate";
 import "@/features/website/components/builder/preview/shared/animations.css";
@@ -103,7 +104,7 @@ function Preview({ site, locale }: Props) {
   useEffect(() => {
     if (!active) return;
     let current = true;
-    const usesCover = !["poster", "drift", "tumble"].includes(site.hero.variant);
+    const usesCover = heroUsesCover(site.hero.variant);
     void Promise.all([
       loadFont(site.fontKey ?? "modern", site.name),
       loadImage(usesCover ? site.heroImageUrl : null),

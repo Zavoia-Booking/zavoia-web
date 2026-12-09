@@ -27,6 +27,11 @@ export function formatReviewDate(iso: string, locale: PreviewData["locale"]): st
 }
 
 export type HeroMode = "coverPlate" | "drenched";
+/** Unknown published variants use the default hero, which displays a supplied cover. */
+export function heroUsesCover(variant: string): boolean {
+  return !["poster", "drift", "tumble"].includes(variant);
+}
+
 /** Free base hero resolution from the cover photo alone: no cover ⇒ the drenched accent field; a cover ⇒
  *  the text-panel cover plate. Full-bleed cinematic is now a separate paid variant, not a free mode. */
 export function heroMode(hasImage: boolean): HeroMode {

@@ -8,7 +8,7 @@ import {
 } from "@/i18n/locales";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localeHref } from "@/i18n/routes";
-import { defaultSocialImage } from "@/lib/site";
+import { pagePreviewImage, socialMetadata } from "@/lib/site";
 import { homeStructuredData } from "@/lib/seo/discovery-structured-data";
 import { serializeJsonLd } from "@/lib/seo/json-ld";
 import { HomeContent, type FeedResult } from "@/app/_components/home-content";
@@ -73,17 +73,13 @@ export async function generateStaticParams() {
 
 type Props = { params: Promise<{ locale: string }> };
 
-const OPEN_GRAPH_LOCALES: Record<Locale, string> = {
-  en: "en_US",
-  ro: "ro_RO",
-};
-
 export async function generateMetadata({
   params,
 }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = dictionaries[locale];
+  const canonical = localeHref(locale);
   const languages = Object.fromEntries(
     LOCALES.map((l) => [l, localeHref(l)]),
   ) as Record<Locale, string>;
@@ -92,27 +88,10 @@ export async function generateMetadata({
     title: { absolute: dict.home.title },
     description: dict.home.description,
     alternates: {
-      canonical: localeHref(locale),
+      canonical,
       languages: { ...languages, "x-default": localeHref(DEFAULT_LOCALE) },
     },
-    openGraph: {
-      title: dict.home.title,
-      description: dict.home.description,
-      url: localeHref(locale),
-      type: "website",
-      siteName: "Zavoia",
-      locale: OPEN_GRAPH_LOCALES[locale],
-      alternateLocale: LOCALES.filter((l) => l !== locale).map(
-        (l) => OPEN_GRAPH_LOCALES[l],
-      ),
-      images: [defaultSocialImage(locale)],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: dict.home.title,
-      description: dict.home.description,
-      images: [defaultSocialImage(locale)],
-    },
+    ...socialMetadata(locale, canonical, dict.home.title, dict.home.description, pagePreviewImage("home", locale, "wide")),
   };
 }
 

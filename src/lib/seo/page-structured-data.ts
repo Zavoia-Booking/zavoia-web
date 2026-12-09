@@ -12,6 +12,7 @@ import { SITE_URL } from "@/lib/site";
 import { organizationId, siteEntities, websiteId } from "@/lib/seo/site-identity";
 import { merchantId, webPageId, webPageNode, type FaqItem } from "./entities";
 import { collectionItemList } from "./collection-structured-data";
+import { brandPagePhoto } from "./merchant-page-images";
 
 export { siteEntities, websiteId } from "@/lib/seo/site-identity";
 export { serializeJsonLd } from "./json-ld";
@@ -31,6 +32,7 @@ export function brandStructuredData(brand: BrandDetail, locale: Locale, pagePath
   const pageUrl = `${SITE_URL}${pagePath}`;
   const description = text(brand.description);
   const logo = webUrl(brand.logo, true);
+  const photo = brandPagePhoto(brand);
   const sameAs = businessSameAs(brand);
   const key = encodeURIComponent(text(brand.slug) || String(brand.businessId));
   // Branch cards link to real pages. This payload lacks each location UUID,
@@ -64,6 +66,7 @@ export function brandStructuredData(brand: BrandDetail, locale: Locale, pagePath
         isPartOf: { "@id": websiteId },
         publisher: { "@id": organizationId },
         about: { "@id": merchantId(brand.businessId) },
+        ...(photo && { primaryImageOfPage: photo.url }),
         mainEntity: { "@id": locations?.["@id"] ?? merchantId(brand.businessId) },
         ...(description && { description }),
       },

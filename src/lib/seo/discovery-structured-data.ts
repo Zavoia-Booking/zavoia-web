@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/locales";
 import { dictionaries } from "@/i18n/dictionaries";
 import { localeHref } from "@/i18n/routes";
-import { SITE_URL } from "@/lib/site";
+import { pagePreviewImage, SITE_URL } from "@/lib/site";
 import { collectionItemList } from "./collection-structured-data";
 import { webPageNode } from "./entities";
 import { siteEntities } from "./site-identity";
@@ -13,7 +13,10 @@ export function homeStructuredData(locale: Locale) {
     "@context": "https://schema.org",
     "@graph": [
       ...siteEntities(),
-      webPageNode({ locale, path: localeHref(locale), name: home.title, description: home.description }),
+      webPageNode({
+        locale, path: localeHref(locale), name: home.title, description: home.description,
+        primaryImageOfPage: pagePreviewImage("home", locale).url,
+      }),
     ],
   };
 }

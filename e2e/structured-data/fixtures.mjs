@@ -31,9 +31,9 @@ export function structuredDataFixtures() {
   }));
   const brand = {
     businessId: listing.businessId, slug: 'share-studio', listingId: listing.listingId,
-    name: listing.name, description: HOSTILE_COPY, logo: null, country: 'RO',
+    name: listing.name, description: HOSTILE_COPY, logo: '/brand/logo-icon.png', country: 'RO',
     industry: industries[0], averageRating: 4.8, totalReviews: 5,
-    tagline: null, aboutContent: null, establishedYear: null, heroImageUrl: null,
+    tagline: null, aboutContent: null, establishedYear: null, heroImageUrl: '/images/marketing/examples/beauty-room.webp',
     locations: locations.map(location => ({
       id: location.id, slug: location.slug, name: location.locationName,
       address: location.address, city: location.city, featuredImage: null,
@@ -43,8 +43,10 @@ export function structuredDataFixtures() {
   };
   const website = websiteFixture();
   website.slug = 'schema-merchant';
+  website.website.heroImageUrl = '/images/marketing/examples/beauty-tools.webp';
   website.website.pageLayout = [
     { type: 'nav', visible: false, variant: 'default' },
+    { type: 'hero', visible: true, variant: 'default' },
     { type: 'about', visible: true, variant: 'editorial' },
     { type: 'faq', visible: true, variant: 'default' },
     { type: 'footer', visible: false, variant: 'directory' },

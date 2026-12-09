@@ -35,6 +35,7 @@ export function webPageNode(input: {
   path: string;
   name: string;
   description?: string;
+  primaryImageOfPage?: string;
   type?: "WebPage" | "CollectionPage" | "ProfilePage";
   mainEntityId?: string;
   breadcrumbId?: string;
@@ -51,6 +52,7 @@ export function webPageNode(input: {
     isPartOf: { "@id": websiteId },
     publisher: { "@id": input.publisherId ?? organizationId },
     ...(input.description?.trim() && { description: input.description.trim() }),
+    ...(input.primaryImageOfPage && { primaryImageOfPage: input.primaryImageOfPage }),
     ...(input.breadcrumbId && { breadcrumb: { "@id": input.breadcrumbId } }),
     ...(questions.length
       ? { mainEntity: questions, ...(input.mainEntityId && { about: { "@id": input.mainEntityId } }) }

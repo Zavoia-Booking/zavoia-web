@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/locales";
 import { localeHref } from "@/i18n/routes";
-import { socialMetadata } from "@/lib/site";
+import { pagePreviewImage, socialMetadata } from "@/lib/site";
 
 /** Indexable metadata for a business marketing page, in both languages. */
 export function businessPageMetadata(
@@ -11,6 +11,7 @@ export function businessPageMetadata(
   description: string,
 ): Metadata {
   const canonical = localeHref(locale, segment);
+  const image = segment === "for-business" ? pagePreviewImage(segment, locale, "wide") : undefined;
   const languages = Object.fromEntries(
     LOCALES.map((l) => [l, localeHref(l, segment)]),
   ) as Record<Locale, string>;
@@ -22,6 +23,6 @@ export function businessPageMetadata(
       canonical,
       languages: { ...languages, "x-default": localeHref(DEFAULT_LOCALE, segment) },
     },
-    ...socialMetadata(locale, canonical, title, description),
+    ...socialMetadata(locale, canonical, title, description, image),
   };
 }

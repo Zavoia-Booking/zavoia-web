@@ -1,7 +1,5 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import editorEn from "../../../../public/images/web-studio/setup-editor-en.webp";
-import editorRo from "../../../../public/images/web-studio/setup-editor-ro.webp";
 import detailEn from "../../../../public/images/web-studio/setup-detail-en.webp";
 import detailRo from "../../../../public/images/web-studio/setup-detail-ro.webp";
 import phoneEn from "../../../../public/images/web-studio/setup-phone-en.webp";
@@ -9,6 +7,7 @@ import phoneRo from "../../../../public/images/web-studio/setup-phone-ro.webp";
 import type { Locale } from "@/i18n/locales";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { localeHref } from "@/i18n/routes";
+import { studioEditorImage } from "@/lib/marketing/web-studio-preview";
 import { Icon } from "@/components/ui/icon";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SetupReveal } from "./setup-reveal";
@@ -17,8 +16,8 @@ import marketing from "@/app/_components/for-business/marketing.module.css";
 import styles from "./setup-section.module.css";
 
 const captures = {
-  en: { editor: editorEn, detail: detailEn, phone: phoneEn },
-  ro: { editor: editorRo, detail: detailRo, phone: phoneRo },
+  en: { detail: detailEn, phone: phoneEn },
+  ro: { detail: detailRo, phone: phoneRo },
 };
 
 /** Static captures of the real dashboard. Editing remains in the separate demo. */
@@ -29,8 +28,7 @@ export function SetupSection({ locale, copy, pending }: {
 }) {
   const capture = captures[locale];
   const editor = getImageProps({
-    src: capture.editor,
-    alt: copy.editorAlt,
+    ...studioEditorImage(locale),
     sizes: "(max-width: 1440px) 75vw, 1050px",
   }).props;
   const detail = getImageProps({

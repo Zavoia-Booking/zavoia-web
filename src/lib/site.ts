@@ -57,6 +57,35 @@ export function defaultSocialImage(locale: Locale) {
   };
 }
 
+const PAGE_PREVIEWS = {
+  home: {
+    filename: "zavoia-storefronts",
+    alt: {
+      en: "The Zavoia wordmark above an illustrated row of neighborhood shops.",
+      ro: "Sigla Zavoia deasupra unei străzi ilustrate cu magazine de cartier.",
+    },
+  },
+  "for-business": {
+    filename: "zavoia-business-storefronts",
+    alt: {
+      en: "The Zavoia Business wordmark above an illustrated row of neighborhood shops.",
+      ro: "Sigla Zavoia Business deasupra unei străzi ilustrate cu magazine de cartier.",
+    },
+  },
+};
+
+export function pagePreviewImage(
+  page: keyof typeof PAGE_PREVIEWS,
+  locale: Locale,
+  format: "square" | "wide" = "square",
+) {
+  const { filename, alt } = PAGE_PREVIEWS[page];
+  const base = `${SITE_URL}/images/seo/${filename}`;
+  return format === "wide"
+    ? { url: `${base}-wide.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: alt[locale] }
+    : { url: `${base}.webp`, width: 1200, height: 1200, type: "image/webp", alt: alt[locale] };
+}
+
 /**
  * Open Graph and Twitter tags for an indexable page. Metadata merges
  * shallowly, so a page that sets `openGraph` must set all of it.
@@ -66,8 +95,8 @@ export function socialMetadata(
   path: string,
   title: string,
   description: string,
+  image = defaultSocialImage(locale),
 ): Pick<Metadata, "openGraph" | "twitter"> {
-  const image = defaultSocialImage(locale);
   return {
     openGraph: {
       title,

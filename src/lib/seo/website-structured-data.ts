@@ -8,6 +8,7 @@ import { profileLinkHref } from "@/lib/marketplace/profile-link";
 import { merchantId, webPageNode } from "@/lib/seo/entities";
 import { siteEntities } from "@/lib/seo/site-identity";
 import { SITE_URL } from "@/lib/site";
+import { websitePagePhoto } from "./merchant-page-images";
 
 function text(value: unknown): string | undefined {
   return typeof value === "string" ? value.trim() || undefined : undefined;
@@ -80,6 +81,7 @@ export function websiteStructuredData(site: PublicWebsite, locale: Locale, pageP
         name,
         description,
         mainEntityId: businessId,
+        primaryImageOfPage: websitePagePhoto(site)?.url,
         publisherId: businessId,
         faqItems,
       }),
