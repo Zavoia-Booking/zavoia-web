@@ -3927,7 +3927,7 @@ export const en: {
       baseBenefits: [
         { title: "Up to {locations}", body: "Each location gets a Zavoia business page, with online booking from your availability." },
         { title: "Up to {members}", body: "Add professionals and staff who don’t take appointments, with their own access and permissions." },
-        { title: "Reminders and client reviews", body: "Set email reminders for confirmed appointments. Clients can leave reviews after completed visits." },
+        { title: "Reminders and client reviews", body: "Set email, SMS and push reminders for confirmed appointments. Clients can leave reviews after completed visits." },
         { title: "Prepare your website", body: "Create and save a website draft in Web Studio. Publish it with Plus." },
       ],
       plusBenefits: [

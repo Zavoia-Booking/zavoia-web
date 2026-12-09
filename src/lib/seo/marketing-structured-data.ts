@@ -4,7 +4,8 @@ import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import { localeHref } from "@/i18n/routes";
 import type { MarketingFaqItem, MarketingPage } from "@/lib/marketing/page-content";
 import { formatPrice, getPlanPricing, type PlanId } from "@/lib/marketing/pricing";
-import { SITE_URL } from "@/lib/site";
+import { studioPreviewImage } from "@/lib/marketing/web-studio-preview";
+import { pagePreviewImage, SITE_URL } from "@/lib/site";
 import { webPageId, webPageNode } from "./entities";
 import { organizationId, siteEntities } from "./site-identity";
 
@@ -98,8 +99,12 @@ export function marketingStructuredData(locale: Locale, page: MarketingPage, con
     "@context": "https://schema.org",
     "@graph": [
       ...siteEntities(),
-      webPageNode({ locale, path: localeHref(locale, page), name: content.name,
-        description: content.description, mainEntityId: application["@id"], faqItems: content.faqItems }),
+      webPageNode({
+        locale, path: localeHref(locale, page), name: content.name, description: content.description,
+        mainEntityId: application["@id"], faqItems: content.faqItems,
+        primaryImageOfPage: isStudio ? studioPreviewImage(locale).url
+          : page === "for-business" ? pagePreviewImage(page, locale).url : undefined,
+      }),
       { ...application, mainEntityOfPage: { "@id": webPageId(localeHref(locale, page)) },
         offers },
     ],

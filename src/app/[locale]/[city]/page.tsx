@@ -13,6 +13,8 @@ import { BusinessMicrosite } from "./_components/business-microsite";
 import { notFoundMetadata } from "@/app/_components/not-found/metadata";
 import { serializeJsonLd } from "@/lib/seo/page-structured-data";
 import { websiteStructuredData } from "@/lib/seo/website-structured-data";
+import { websitePagePhoto } from "@/lib/seo/merchant-page-images";
+import { webUrl } from "@/lib/locations/structured-data";
 
 // Published business website — zavoia.com/[businessSlug].
 //
@@ -63,8 +65,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const site = await getPublicWebsite(slug, WEBSITE_CACHE(slug));
     const description = site.identity.description?.trim()
       || format(dictionaries[locale].brandPage.metaDescriptionProfile, { name: site.identity.name });
-    const logo = site.identity.logo?.trim();
-    const socialImage = logo ? { url: logo, alt: site.identity.name } : defaultSocialImage(locale);
+    const photo = websitePagePhoto(site);
+    const logo = webUrl(site.identity.logo, true);
+    const socialImage = photo ?? (logo ? { url: logo, alt: site.identity.name } : defaultSocialImage(locale));
     return {
       title: site.identity.name,
       description,
@@ -87,9 +90,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OPEN_GRAPH_LOCALES[l]),
         images: [socialImage],
       },
-      // Compact for a merchant logo; the shared landscape artwork is the fallback.
       twitter: {
-        card: logo ? "summary" : "summary_large_image",
+        card: !photo && logo ? "summary" : "summary_large_image",
         title: site.identity.name,
         description,
         images: [socialImage],

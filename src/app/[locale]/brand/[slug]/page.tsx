@@ -9,6 +9,8 @@ import type { BrandDetail as BrandDetailData } from "@/lib/api/marketplace/types
 import { BrandDetail } from "../_components/brand-detail";
 import { notFoundMetadata } from "@/app/_components/not-found/metadata";
 import { brandStructuredData, serializeJsonLd } from "@/lib/seo/page-structured-data";
+import { brandPagePhoto } from "@/lib/seo/merchant-page-images";
+import { webUrl } from "@/lib/locations/structured-data";
 import { getBrandPageData } from "./server";
 
 // ISR, same shape as the business detail route. The param is a businessSlug
@@ -51,9 +53,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       brand.locations.length > 0 ? t.metaDescription : t.metaDescriptionProfile,
       { name: brand.name },
     );
-    const image = brand.logo?.trim();
-    // A logo suits the compact card; without one, the shared brand artwork.
-    const socialImage = image ? { url: image, alt: brand.name } : defaultSocialImage(locale);
+    const photo = brandPagePhoto(brand);
+    const logo = webUrl(brand.logo, true);
+    const socialImage = photo ?? (logo ? { url: logo, alt: brand.name } : defaultSocialImage(locale));
 
     // One canonical per locale, the pair declared as alternates — see the
     // business detail route for the reasoning.
@@ -79,7 +81,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         images: [socialImage],
       },
       twitter: {
-        card: image ? "summary" : "summary_large_image",
+        card: !photo && logo ? "summary" : "summary_large_image",
         title,
         description,
         images: [socialImage],

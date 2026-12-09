@@ -75,6 +75,12 @@ function expectCollection(graph: Node[], page: Node, expectedPaths: string[]) {
   expect(items.map(item => item.item)).toEqual(expectedPaths.map(path => `${origin}${path}`));
 }
 
+function expectPreview(html: string, page: Node, socialPath: string, primaryPath?: string) {
+  expect(html).toContain(`property="og:image" content="${origin}${socialPath}"`);
+  expect(html).toContain(`name="twitter:image" content="${origin}${socialPath}"`);
+  expect(page.primaryImageOfPage).toBe(primaryPath && `${origin}${primaryPath}`);
+}
+
 test.afterAll(async ({ request }) => {
   const response = await request.get(`${api}/__control`);
   expect(response.ok()).toBeTruthy();
@@ -94,7 +100,15 @@ for (const locale of ['en', 'ro'] as const) {
   test(`${locale}: business, pricing and Web Studio expose visible offers and supported platforms`, async ({ request }) => {
     for (const name of ['for-business', 'pricing', 'web-studio']) {
       const path = `${prefix}/${name}`;
-      const { graph, page } = await document(request, path, locale);
+      const { graph, page, html } = await document(request, path, locale);
+      if (name === 'for-business') {
+        expectPreview(html, page, '/images/seo/zavoia-business-storefronts-wide.jpg', '/images/seo/zavoia-business-storefronts.webp');
+      } else if (name === 'web-studio') {
+        const editorImage = `/images/web-studio/setup-editor-${locale}.webp`;
+        expectPreview(html, page, editorImage, editorImage);
+      } else {
+        expectPreview(html, page, '/brand/home-social.png');
+      }
       const apps = graph.filter(node => hasType(node, 'SoftwareApplication') || hasType(node, 'WebApplication'));
       expect(apps, `${path} describes one software entity`).toHaveLength(1);
       const app = apps[0];
@@ -135,9 +149,11 @@ for (const locale of ['en', 'ro'] as const) {
 
   test(`${locale}: homepage and help retain distinct connected page identities`, async ({ request }) => {
     const home = await document(request, prefix || '/', locale);
+    expectPreview(home.html, home.page, '/images/seo/zavoia-storefronts-wide.jpg', '/images/seo/zavoia-storefronts.webp');
     expect(hasType(home.page, 'WebPage')).toBeTruthy();
     expect(home.graph.some(node => hasType(node, 'SoftwareApplication'))).toBeFalsy();
     const help = await document(request, `${prefix}/help`, locale);
+    expectPreview(help.html, help.page, '/brand/home-social.png');
     expect(hasType(help.page, 'FAQPage')).toBeTruthy();
     const questions = nodes(help.page.mainEntity);
     expect(questions.length).toBeGreaterThan(10);
@@ -200,6 +216,12 @@ for (const locale of ['en', 'ro'] as const) {
     expect(brand.page.about).toEqual({ '@id': `${origin}/#business-101` });
     const merchant = brand.graph.find(node => node['@id'] === `${origin}/#business-101`);
     expect(merchant?.description).toBe(HOSTILE_COPY);
+    expect(merchant?.logo).toBe(`${origin}/brand/logo-icon.png`);
+    const aboutPhoto = `${origin}/images/marketing/examples/beauty-room.webp`;
+    expect(brand.page.primaryImageOfPage).toBe(aboutPhoto);
+    expect(brand.html).toContain(`property="og:image" content="${aboutPhoto}"`);
+    expect(brand.html).toContain(`name="twitter:image" content="${aboutPhoto}"`);
+    expect(brand.html).toContain('name="twitter:card" content="summary_large_image"');
 
     const professional = await document(request, `${prefix}/professionals/${UUID}`, locale);
     const person = entity(professional.graph, 'Person');
@@ -216,6 +238,10 @@ for (const locale of ['en', 'ro'] as const) {
     expect(merchant).toMatchObject({ '@type': 'Organization', description: HOSTILE_COPY });
     expect(merchant).not.toHaveProperty('email');
     expect(merchant).not.toHaveProperty('logo');
+    const cover = `${origin}/images/marketing/examples/beauty-tools.webp`;
+    expect(website.page.primaryImageOfPage).toBe(cover);
+    expect(website.html).toContain(`property="og:image" content="${cover}"`);
+    expect(website.html).toContain(`name="twitter:image" content="${cover}"`);
     expect(website.page.publisher).toEqual({ '@id': `${origin}/#business-101` });
     expect(website.page.about).toEqual({ '@id': `${origin}/#business-101` });
     expect(hasType(website.page, 'FAQPage')).toBeTruthy();

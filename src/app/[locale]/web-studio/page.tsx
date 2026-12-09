@@ -5,6 +5,7 @@ import { dictionaries } from "@/i18n/dictionaries";
 import { localeHref } from "@/i18n/routes";
 import { socialMetadata } from "@/lib/site";
 import { marketingPageContent } from "@/lib/marketing/page-content";
+import { studioPreviewImage } from "@/lib/marketing/web-studio-preview";
 import { marketingStructuredData } from "@/lib/seo/marketing-structured-data";
 import { serializeJsonLd } from "@/lib/seo/json-ld";
 import { WebStudioContent } from "@/app/_components/web-studio/web-studio-content";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         "x-default": localeHref(DEFAULT_LOCALE, "web-studio"),
       },
     },
-    ...socialMetadata(locale, canonical, t.pageTitle, t.pageDescription),
+    ...socialMetadata(locale, canonical, t.pageTitle, t.pageDescription, studioPreviewImage(locale)),
   };
 }
 

@@ -2030,7 +2030,7 @@ export const ro: Dictionary = {
       baseBenefits: [
         { title: "Până la {locations}", body: "Fiecare locație are propria pagină Zavoia, unde clienții se programează online în funcție de disponibilitatea ta." },
         { title: "Până la {members}", body: "Adaugi profesioniști și membri care nu primesc programări, fiecare cu propriul acces și permisiuni." },
-        { title: "Reamintiri și recenzii de la clienți", body: "Setezi reamintiri pe email pentru programările confirmate. Clienții pot lăsa recenzii după vizite finalizate." },
+        { title: "Reamintiri și recenzii de la clienți", body: "Setezi reamintiri pe email, prin SMS sau push pentru programările confirmate. Clienții pot lăsa recenzii după vizite finalizate." },
         { title: "Pregătește-ți site-ul", body: "Creezi și salvezi o versiune de lucru în Web Studio. O publici cu Plus." },
       ],
       plusBenefits: [

@@ -65,6 +65,19 @@ test("a brand without displayed locations retains its factual organization profi
   assert.equal(brandStructuredData({ ...brand, name: " " }, "en", "/brand/the-brand"), null);
 });
 
+test("the brand page nominates its About photo or a visible branch photo and preserves its organization logo", () => {
+  const brand = brandFixture();
+  brand.heroImageUrl = "/photos/brand.webp";
+  brand.locations[0].featuredImage = "/photos/branch.webp";
+  const graph = () => brandStructuredData(brand, "en", "/brand/the-brand");
+  assert.equal(graphNode(graph(), "CollectionPage").primaryImageOfPage, `${SITE_URL}/photos/brand.webp`);
+  assert.equal(merchant(graph()).logo, `${SITE_URL}/brand/logo.png`);
+  brand.heroImageUrl = " ";
+  assert.equal(graphNode(graph(), "CollectionPage").primaryImageOfPage, `${SITE_URL}/photos/branch.webp`);
+  brand.locations = [];
+  assert.equal(graphNode(graph(), "WebPage").primaryImageOfPage, undefined);
+});
+
 test("each configured business link identifies the brand without requiring a Studio site or biography", () => {
   const brand = { ...brandFixture(), description: null };
   const organization = fields => merchant(brandStructuredData({ ...brand, ...fields }, "en", "/brand/the-brand"));
